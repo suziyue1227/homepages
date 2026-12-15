@@ -18,6 +18,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.visitor-counter {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.visitor-label {
+  opacity: 0.75;
+}
+.visitor-img {
+  height: 22px;
+  filter: invert(var(--inv, 0));
+}
+:root.dark {
+  --inv: 1;
+}
+</style>
 <!-- 主题初始化：必须在首次绘制前同步执行，避免明暗闪烁 -->
 <script src="theme-init.js"></script>
 </head>
@@ -88,6 +106,10 @@
 <div class="hero-text-box">
 <div class="hero-greet mono">> Hello World_</div>
 <h1 class="hero-title">I'm <span class="grad">suziyue</span></h1>
+<div class="visitor-counter">
+  <span class="visitor-label mono">VISITS</span>
+  <img class="visitor-img" src="https://w.saobby.com/w/rp6z3jvy" alt="本站访问次数">
+</div>
 </div>
 </section>
 <!-- 2. 文件下载 -->
