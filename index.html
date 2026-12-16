@@ -18,24 +18,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>
-.visitor-counter {
-  margin-top: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.visitor-label {
-  opacity: 0.75;
-}
-.visitor-img {
-  height: 22px;
-  filter: invert(var(--inv, 0));
-}
-:root.dark {
-  --inv: 1;
-}
-</style>
 <!-- 主题初始化：必须在首次绘制前同步执行，避免明暗闪烁 -->
 <script src="theme-init.js"></script>
 </head>
@@ -92,7 +74,13 @@
 </a>
 </nav>
 <div class="sidebar-bottom">
+<div class="sidebar-meta">
 <div class="status mono"><span class="status-dot"></span> SYSTEM ONLINE</div>
+<div class="visit-counters">
+<div class="visit-counter mono"><span class="visit-label">访问量</span><img src="https://w.saobby.com/w/rp6z3jvy" alt="本站访问计数" width="25" height="22"></div>
+<div class="visit-counter mono"><span class="visit-label">独立IP</span><img src="https://w.saobby.com/w/qbacbamm" alt="本站独立 IP 访问计数" width="16" height="22"></div>
+</div>
+</div>
 <button type="button" class="theme-toggle" id="themeBtn" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
 </div>
 </aside>
@@ -106,10 +94,6 @@
 <div class="hero-text-box">
 <div class="hero-greet mono">> Hello World_</div>
 <h1 class="hero-title">I'm <span class="grad">suziyue</span></h1>
-<div class="visitor-counter">
-  <span class="visitor-label mono">VISITS</span>
-  <img class="visitor-img" src="https://w.saobby.com/w/rp6z3jvy" alt="本站访问次数">
-</div>
 </div>
 </section>
 <!-- 2. 文件下载 -->
@@ -232,10 +216,6 @@
 <label class="chip"><input type="radio" name="stage" value="algo"><span>算法</span></label>
 <label class="chip"><input type="radio" name="stage" value="project"><span>项目</span></label>
 </div>
-</div>
-<div class="field-group">
-<label class="field-label mono" for="lgName">洛谷用户名 <span class="field-hint">可选，只做展示不联网查询</span></label>
-<input class="text-input" id="lgName" type="text" maxlength="32" placeholder="例如 suziyue1227">
 </div>
 <div class="field-row">
 <div class="field-group">

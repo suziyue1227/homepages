@@ -141,7 +141,6 @@
   if (!form) return; // 页面里没有这个板块就安静退出
 
   var els = {
-    lgName: document.getElementById('lgName'),
     attempted: document.getElementById('attempted'),
     solved: document.getElementById('solved'),
     difficulty: document.getElementById('difficulty'),
@@ -199,7 +198,6 @@
     var checked = form.querySelector('input[name="stage"]:checked');
     return {
       stage: checked ? checked.value : 'syntax',
-      lgName: (els.lgName.value || '').trim().slice(0, 32),
       attempted: toCount(els.attempted.value),
       solved: toCount(els.solved.value),
       difficulty: els.difficulty.value || 'd1'
@@ -223,7 +221,6 @@
   function applyInput(input) {
     if (!input) return;
     setRadioValue(input.stage);
-    if (typeof input.lgName === 'string') els.lgName.value = input.lgName;
     if (typeof input.attempted === 'number' && input.attempted > 0) els.attempted.value = String(input.attempted);
     if (typeof input.solved === 'number' && input.solved > 0) els.solved.value = String(input.solved);
     setSelectValue(input.difficulty);
@@ -234,7 +231,7 @@
   function render(persist) {
     var input = readForm();
     var res = computeScore(input);
-    var untouched = !input.lgName && input.solved === 0 && input.attempted === 0;
+    var untouched = input.solved === 0 && input.attempted === 0;
 
     els.ring.style.strokeDashoffset = (FULL_CIRC * (1 - res.total / 100)).toFixed(2);
     els.value.textContent = String(res.total);
@@ -245,7 +242,6 @@
       : res.tier.note;
 
     var bits = [];
-    if (input.lgName) bits.push('洛谷：' + input.lgName);
     if (input.solved > 0) bits.push('通过 ' + res.solved + ' 题');
     if (res.rate !== null) bits.push('通过率 ' + Math.round(res.rate * 100) + '%');
     var diffIndex = els.difficulty.selectedIndex;
@@ -293,10 +289,9 @@
   function readUrlInput() {
     if (typeof URLSearchParams === 'undefined') return null;
     var p = new URLSearchParams(location.search);
-    if (!p.has('stage') && !p.has('s') && !p.has('a') && !p.has('d') && !p.has('lg')) return null;
+    if (!p.has('stage') && !p.has('s') && !p.has('a') && !p.has('d')) return null;
     return {
       stage: p.get('stage') || 'syntax',
-      lgName: (p.get('lg') || '').slice(0, 32),
       attempted: toCount(p.get('a')),
       solved: toCount(p.get('s')),
       difficulty: p.get('d') || 'd1'
@@ -307,7 +302,6 @@
     var input = readForm();
     var p = new URLSearchParams();
     p.set('stage', input.stage);
-    if (input.lgName) p.set('lg', input.lgName);
     if (input.attempted) p.set('a', String(input.attempted));
     if (input.solved) p.set('s', String(input.solved));
     p.set('d', input.difficulty);
