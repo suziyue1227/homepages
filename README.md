@@ -2,6 +2,9 @@
 
 这是 suziyue 的个人主页，一个以「终端控制台」为视觉主题的单页站点。整体采用液态流体渐变背景与玻璃拟态卡片，左侧是身份名片与导航，右侧是内容面板，集自我介绍、快捷入口、实力评估、友链、资源下载和留言交流于一体。
 
+- 线上地址：<https://home.szysuziyue.com/>
+- GitHub 仓库：`suziyue1227/homepages`（原 `suziyue1227.github.io` 已改名，自定义域名通过根目录 [CNAME](CNAME) 绑定）
+
 ## 站点概览
 
 站点共包含七个板块，通过左侧导航切换，地址栏 hash 同步变化，刷新或前进后退都能保持当前页面：
@@ -34,7 +37,7 @@
 - **玻璃拟态**：半透明磨砂卡片 + 圆角 + 悬停上浮动效
 - **响应式**：桌面端左右分栏，窄屏自动改为上下布局，适配刘海屏安全区
 - **可访问性**：导航为真实链接，可键盘 Tab / 回车访问，带 `aria-current` 标记；尊重系统「减少动态效果」设置
-- **访问计数**：侧边栏底部有两个第三方计数器（`w.saobby.com`）：访问量（图片 `/w/rp6z3jvy`）+ 独立 IP 数（图片 `/w/qbacbamm`）；计数器图片本身即计数凭据，换掉 `index.html` 里这两张图的地址即可更换/停用
+- **访问计数**：页面加载时用 `fetch` 请求一次 `https://w.saobby.com/api/visit/qbacbamm`（每次打开计一次），返回 JSON 的 `data.visits`（访问量）和 `data.ips`（独立 IP）填到侧边栏底部；图片已移除，只用 API，接口挂了显示 `—`
 - **零构建**：纯 HTML / CSS / 原生 JavaScript，无框架、无打包
 
 ## 文件组成
@@ -46,6 +49,7 @@
 ├── theme-init.js   # 首屏前主题初始化（防闪烁），在 <head> 中同步加载
 ├── main.js         # 主题切换、giscus 注入、页面路由
 ├── score.js        # 实力评估的评分模型与交互（可选，删掉不影响其它板块）
+├── CNAME           # GitHub Pages 自定义域名：home.szysuziyue.com
 └── README.md       # 本说明
 ```
 
@@ -57,14 +61,15 @@
 
 部署方式二选一：
 
-1. **网页上传（无需安装 git）**：在 GitHub 仓库页面点 `Add file → Upload files`，把这 5 个文件拖进去提交；`Settings → Pages` 里选 main 分支根目录。
+1. **网页上传（无需安装 git）**：在 GitHub 仓库页面点 `Add file → Upload files`，把根目录这些文件拖进去提交（`index.html`、`style.css`、`theme-init.js`、`main.js`、`score.js`、`CNAME`、`README.md`）；`Settings → Pages` 里选 main 分支根目录。
 2. **命令行**：`git add -A && git commit -m "更新" && git push`，同样在 `Settings → Pages` 选择 main 分支根目录。
 
-两种方式都用相对路径，无需改动代码。
+两种方式都用相对路径，无需改动代码。自定义域名 `home.szysuziyue.com` 由根目录 `CNAME` 文件 + DNS 的 CNAME 记录（指向 `suziyue1227.github.io`）共同生效；若在 Settings → Pages 里重新填了自定义域名，记得 `Enforce HTTPS` 打勾，证书签发需要等一会儿。
 
 ## 维护备注
 
 - giscus 留言板需仓库公开并开启 Discussions、完成 giscus.app 配置后才会显示；主题切换通过 `postMessage` 同步给 iframe。
+- **giscus 仓库配置**：`main.js` 里 `data-repo` 必须是当前仓库 `suziyue1227/homepages`（`data-repo-id` 是 `R_kgDOVlGRrg`，`data-category` = Announcements，`data-mapping` = pathname）。仓库改名后若只改域名不改 `data-repo`，留言板会报「giscus is not installed on this repository」。仓库再次改名时同步改 `data-repo` 即可；换域名不影响 `pathname` 映射，已有讨论不会丢。
 - PCL2 启动器为开源 Minecraft Java 版启动器，官方发布页：[Meloong-Git/PCL Releases](https://github.com/Meloong-Git/PCL/releases)，请从官方渠道下载。
 - 字体来自 Google Fonts（Fira Code / Inter），若访客网络无法访问会自动回退到系统字体，不影响功能。
 - 新增板块时需三处同步：`index.html` 里加 `<section class="page-section" id="page-XXX">`、导航加 `<a class="nav-item" data-page="XXX" href="#XXX">`、必要时在 `style.css` 补样式。

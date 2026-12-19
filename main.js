@@ -1,9 +1,13 @@
 // ================= giscus 评论系统（动态注入，按当前主题初始化） =================
+// 仓库已从 suziyue1227.github.io 改名为 homepages，data-repo 必须跟着改，
+// 否则 giscus 会报「giscus is not installed on this repository」。
+// 嵌入使用 data-mapping="pathname"，留言按页面路径（这里是 /）关联，
+// 换自定义域名 home.szysuziyue.com 不会让已有留言丢失。
 (function () {
   var isLight = document.documentElement.dataset.theme === 'light';
   var s = document.createElement('script');
   s.src = 'https://giscus.app/client.js';
-  s.setAttribute('data-repo', 'suziyue1227/suziyue1227.github.io');
+  s.setAttribute('data-repo', 'suziyue1227/homepages');
   s.setAttribute('data-repo-id', 'R_kgDOVlGRrg');
   s.setAttribute('data-category', 'Announcements');
   s.setAttribute('data-category-id', 'DIC_kwDOVlGRrs4DKoph');
@@ -145,3 +149,28 @@ window.addEventListener('hashchange', function () {
   const el = document.querySelector('.nav-item[data-page="' + page + '"]');
   if (el) switchPage(page, el);
 });
+
+// ================= 访问计数（打开页面时请求一次，不再用图片） =================
+(function () {
+  var VISIT_API = 'https://w.saobby.com/api/visit/qbacbamm';
+  var visitsEl = document.getElementById('visitTotal');
+  var ipsEl = document.getElementById('visitIp');
+  if (!visitsEl || !ipsEl || typeof fetch !== 'function') return;
+
+  fetch(VISIT_API, { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (body) {
+      if (!body || body.success !== true || !body.data) throw new Error('bad payload');
+      var visits = Number(body.data.visits);
+      var ips = Number(body.data.ips);
+      if (!isFinite(visits) || !isFinite(ips)) throw new Error('bad numbers');
+      visitsEl.textContent = String(visits);
+      ipsEl.textContent = String(ips);
+    })
+    .catch(function () {
+      /* 接口不可用或被拦截：保留「—」占位，不影响页面其它功能 */
+    });
+})();
